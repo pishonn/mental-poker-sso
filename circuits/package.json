@@ -1,0 +1,22 @@
+{
+  "name": "@mental-poker/circuits",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "exports": "./lib/protocol.mjs",
+  "scripts": {
+    "release:public": "node scripts/public-release.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test --test-concurrency=1 test/*.test.mjs"
+  },
+  "dependencies": {
+    "circomlibjs": "0.1.7",
+    "ethers": "5.8.0"
+  },
+  "devDependencies": {
+    "circom2": "0.2.22",
+    "circomlib": "2.0.5",
+    "snarkjs": "0.7.5"
+  }
+}

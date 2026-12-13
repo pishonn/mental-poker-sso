@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'SCRIPT_HASH'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Mental Poker 담보 계약 배포</title>
+  <style>
+    :root { color-scheme: light; font: 16px/1.6 system-ui, sans-serif; background: #f4f2ec; color: #202c25; }
+    *, ::before, ::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { max-width: 42rem; margin: clamp(2rem, 8vw, 5rem) auto; padding: 0 1rem; }
+    h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.25; margin: 0; }
+    p { margin: .75rem 0; }
+    .intro, .hint { color: #4e5c53; }
+    section { background: #fcfaf4; border: 1px solid #d6d6cb; border-radius: .75rem; padding: clamp(1rem, 5vw, 2rem); margin-top: 1.5rem; }
+    h2 { margin: 0; font-size: 1.25rem; }
+    label { display: block; font-weight: 650; margin-bottom: .25rem; }
+    select, input, button { font: inherit; color: inherit; min-height: 2.75rem; }
+    select, input { width: 100%; background: #fffefa; border: 1px solid #777f75; border-radius: .375rem; padding: .45rem .75rem; }
+    button { background: #fcfaf4; border: 1px solid #59685d; border-radius: .375rem; padding: .5rem .85rem; font-weight: 650; cursor: pointer; }
+    button.primary { color: #fff; background: #224d3c; border-color: #224d3c; }
+    button:disabled { opacity: .5; cursor: default; }
+    :focus-visible { outline: 3px solid #266b52; outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    #status { padding: .75rem; background: #eeefe7; border-radius: .375rem; }
+    #status[data-error="true"] { background: #f6e8e2; color: #7d3027; }
+    #wallet, dd { overflow-wrap: anywhere; }
+    dl { margin-block: 1rem; }
+    dt { font-weight: 650; }
+    dd { margin: 0 0 .5rem; font-family: ui-monospace, monospace; font-size: .9rem; }
+    a { color: #225640; text-underline-offset: .15em; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Mental Poker 담보 계약 배포</h1>
+  <p class="intro">상태 채널의 시험용 담보 계약입니다. 게임 화면 연결과 쇼다운 분쟁 처리는 개발 중입니다.</p>
+  <section aria-label="배포 설정">
+    <p id="file-help" hidden>Chrome의 <a href="http://127.0.0.1:8791/">로컬 배포 페이지</a>에서 MetaMask를 연결할 수 있습니다.</p>
+    <label for="network">배포 네트워크</label>
+    <select id="network" disabled>
+      <option value="0x66eee">Arbitrum Sepolia (421614)</option>
+      <option value="0x7a69">Anvil (31337)</option>
+    </select>
+    <p class="hint">이의 제기 기간 <strong id="challenge-window">1시간</strong> · 배포 거래 금액 0 ETH</p>
+    <p id="wallet">연결된 지갑 없음</p>
+    <p id="status" role="status" aria-live="polite">배포 페이지를 불러오는 중입니다.</p>
+    <div class="actions">
+      <button id="connect" disabled>MetaMask 연결·전환</button>
+      <button id="deploy" class="primary" disabled>MetaMask에서 배포 검토</button>
+      <button id="refresh" disabled>거래 상태 확인</button>
+    </div>
+  </section>
+  <section id="result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title">배포 기록</h2>
+    <dl>
+      <div id="address-row" hidden><dt>담보 계약 주소</dt><dd id="address"></dd></div>
+      <div id="hash-row" hidden><dt>거래 해시</dt><dd id="hash"></dd></div>
+    </dl>
+    <a id="explorer" target="_blank" rel="noopener noreferrer" hidden>Arbiscan에서 거래 보기</a>
+    <div id="recovery" hidden>
+      <label for="recovery-hash">MetaMask 활동에서 복사한 거래 해시</label>
+      <input id="recovery-hash" type="text" maxlength="66" autocomplete="off" spellcheck="false">
+      <div class="actions"><button id="recover">이 거래 확인</button></div>
+    </div>
+    <div class="actions" id="download-row" hidden><button id="download" disabled>배포 결과 JSON 저장</button></div>
+  </section>
+</main>
+<script>
+  const deployment = /* DEPLOYMENT_DATA */ null;
+  const networks = {
+    '0x66eee': {
+      chainId: '0x66eee', chainName: 'Arbitrum Sepolia',
+      nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+      rpcUrls: ['https://sepolia-rollup.arbitrum.io/rpc'],
+      blockExplorerUrls: ['https://sepolia.arbiscan.io']
+    },
+    '0x7a69': {
+      chainId: '0x7a69', chainName: 'Anvil',
+      nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+      rpcUrls: ['http://127.0.0.1:8545']
+    }
+  };
+  const byId = (id) => document.getElementById(id);
+  const network = byId('network');
+  const status = byId('status');
+  const hashPattern = /^0x[0-9a-f]{64}$/i;
+  const addressPattern = /^0x[0-9a-f]{40}$/i;
+  const quantity = /^0x(?:0|[1-9a-f][0-9a-f]*)$/i;
+  const sameHex = (left, right) => typeof left === 'string' && left.toLowerCase() === right.toLowerCase();
+  const keyFor = (chainId) => `mental-poker:escrow:${deployment.runtimeHash}:${chainId}`;
+  const metamask = (window.ethereum?.providers ?? [window.ethereum]).find((wallet) => wallet?.isMetaMask);
+  let busy = false;
+  let deployer;
+  let canDeploy = false;
+  let result;
+
+  function requireState(condition, message) {
+    if (!condition) throw new Error(message);
+  }
+
+  function announce(message, error = false) {
+    status.textContent = message;
+    status.dataset.error = String(error);
+  }
+
+  function readRecord(chainId) {
+    const record = JSON.parse(localStorage.getItem(keyFor(chainId)) ?? 'null');
+    requireState(!record || (addressPattern.test(record.from) && (record.hash === null || hashPattern.test(record.hash))),
+      '저장된 거래 기록을 읽을 수 없습니다. MetaMask 활동에서 기존 거래를 확인해 주세요.');
+    return record;
+  }
+
+  const writeRecord = (chainId, record) => localStorage.setItem(keyFor(chainId), JSON.stringify(record));
+  const rpc = (method, ...params) => metamask.request({ method, params });
+
+  async function currentWallet(chainId) {
+    const [currentChain, [from]] = await Promise.all([rpc('eth_chainId'), rpc('eth_accounts')]);
+    requireState(currentChain === chainId, 'MetaMask를 선택한 네트워크로 전환해 주세요.');
+    return from && addressPattern.test(from) ? from : undefined;
+  }
+
+  function controls() {
+    network.disabled = busy;
+    byId('connect').disabled = byId('refresh').disabled = byId('recover').disabled = busy;
+    byId('deploy').disabled = busy || !canDeploy;
+    byId('download').disabled = busy || !result;
+  }
+
+  function showRecord(chainId, record) {
+    const hash = record?.hash;
+    const receiptUrl = networks[chainId].blockExplorerUrls?.[0];
+    byId('result').hidden = !record;
+    byId('hash-row').hidden = !hash;
+    byId('hash').textContent = hash ?? '';
+    const explorer = byId('explorer');
+    explorer.hidden = !hash || !receiptUrl;
+    if (hash && receiptUrl) explorer.href = receiptUrl + '/tx/' + hash;
+    else explorer.removeAttribute('href');
+    byId('address-row').hidden = !result;
+    byId('address').textContent = result?.contractAddress ?? '';
+    byId('recovery').hidden = !record || !!hash;
+    byId('download-row').hidden = !result;
+  }
+
+  function verifyTransaction(tx, record, chainId) {
+    requireState(sameHex(tx.hash, record.hash) && sameHex(tx.from, record.from)
+      && tx.to === null && tx.value === '0x0' && sameHex(tx.input, deployment.data)
+      && (tx.chainId == null || tx.chainId === chainId), '거래 내용이 이 담보 계약의 배포와 일치하지 않습니다.');
+  }
+
+  async function refresh(chainId) {
+    const record = readRecord(chainId);
+    showRecord(chainId, record);
+    deployer = await currentWallet(chainId);
+    byId('wallet').textContent = deployer ?? '연결된 지갑 없음';
+    if (!record) {
+      canDeploy = !!deployer;
+      announce(deployer ? 'MetaMask에서 테스트넷 배포 거래를 검토할 수 있습니다.' : 'MetaMask를 연결해 주세요.');
+      return;
+    }
+    if (!record.hash) {
+      announce('전송 여부를 확인할 수 없습니다. MetaMask 활동에서 배포 거래 해시를 찾아 입력해 주세요.', true);
+      return;
+    }
+    const [receipt, tx] = await Promise.all([
+      rpc('eth_getTransactionReceipt', record.hash), rpc('eth_getTransactionByHash', record.hash)
+    ]);
+    if (tx) verifyTransaction(tx, record, chainId);
+    if (!receipt || !tx) {
+      announce('거래가 블록에 포함되면 다시 상태를 확인해 주세요.');
+      return;
+    }
+    requireState(sameHex(receipt.transactionHash, record.hash) && sameHex(receipt.from, record.from)
+      && sameHex(receipt.blockHash, tx.blockHash ?? '') && receipt.blockNumber === tx.blockNumber,
+      '거래와 영수증의 블록 정보가 일치하지 않습니다.');
+    const block = await rpc('eth_getBlockByNumber', receipt.blockNumber, false);
+    requireState(sameHex(block?.hash, receipt.blockHash), '거래가 포함된 블록이 바뀌었습니다. 상태를 다시 확인해 주세요.');
+    if (receipt.status === '0x0') {
+      canDeploy = !!deployer;
+      announce('실패한 배포 거래가 확인되었습니다. 배포를 다시 검토할 수 있습니다.', true);
+      return;
+    }
+    requireState(receipt.status === '0x1' && addressPattern.test(receipt.contractAddress), '성공한 계약 생성 영수증을 확인할 수 없습니다.');
+    const code = await rpc('eth_getCode', receipt.contractAddress, receipt.blockNumber);
+    requireState(sameHex(code, deployment.runtime), '배포된 계약 코드가 이 페이지의 계약과 일치하지 않습니다.');
+    const confirmedBlock = await rpc('eth_getBlockByNumber', receipt.blockNumber, false);
+    requireState(sameHex(confirmedBlock?.hash, receipt.blockHash)
+      && await rpc('eth_chainId') === chainId, '네트워크 또는 거래 블록이 바뀌었습니다. 다시 확인해 주세요.');
+    result = {
+      contract: deployment.contract, chainId: Number(chainId), deployer: record.from,
+      transactionHash: record.hash, contractAddress: receipt.contractAddress,
+      blockNumber: Number(receipt.blockNumber), blockHash: receipt.blockHash,
+      challengeSeconds: deployment.challengeSeconds, runtimeHash: deployment.runtimeHash
+    };
+    showRecord(chainId, record);
+    announce('배포 거래가 블록에 포함되었고 계약 코드가 일치합니다. 배포 결과를 저장해 주세요.');
+  }
+
+  async function run(action) {
+    if (busy) return;
+    busy = true;
+    canDeploy = false;
+    result = undefined;
+    showRecord(network.value, null);
+    controls();
+    announce('MetaMask와 거래 상태를 확인하는 중입니다.');
+    try {
+      const chainId = network.value;
+      await navigator.locks.request(keyFor(chainId), { ifAvailable: true }, async (lock) => {
+        requireState(lock, '다른 탭에서 배포 거래를 처리 중입니다.');
+        await action(chainId);
+      });
+    } catch (error) {
+      const code = error.data?.originalError?.code ?? error.code;
+      announce(code === 4001 ? 'MetaMask에서 요청을 취소했습니다.' : error.message ?? '거래 상태를 확인할 수 없습니다.', true);
+    } finally {
+      busy = false;
+      controls();
+    }
+  }
+
+  byId('connect').addEventListener('click', () => run(async (chainId) => {
+    if (await rpc('eth_chainId') !== chainId) {
+      try {
+        await rpc('wallet_switchEthereumChain', { chainId });
+      } catch (error) {
+        if (Number(error.data?.originalError?.code ?? error.code) !== 4902) throw error;
+        await rpc('wallet_addEthereumChain', networks[chainId]);
+        if (await rpc('eth_chainId') !== chainId) await rpc('wallet_switchEthereumChain', { chainId });
+      }
+    }
+    await rpc('eth_requestAccounts');
+    await refresh(chainId);
+  }));
+
+  byId('deploy').addEventListener('click', () => run(async (chainId) => {
+    const priorAccount = deployer;
+    await refresh(chainId);
+    requireState(canDeploy && deployer && priorAccount && sameHex(deployer, priorAccount),
+      '지갑 계정이 바뀌었거나 확인할 거래가 있습니다. 거래 상태를 확인해 주세요.');
+    canDeploy = false;
+    const from = deployer;
+    const transaction = { from, data: deployment.data, value: '0x0' };
+    const [, gasPrice, block] = await Promise.all([
+      rpc('eth_estimateGas', transaction), rpc('eth_gasPrice'), rpc('eth_getBlockByNumber', 'latest', false)
+    ]);
+    requireState(quantity.test(gasPrice) && quantity.test(block?.baseFeePerGas), '테스트넷 수수료를 읽을 수 없습니다.');
+    const price = BigInt(gasPrice);
+    const base = BigInt(block.baseFeePerGas);
+    const feeCap = `0x${((price > base ? price : base) * 2n).toString(16)}`;
+    requireState(sameHex(await currentWallet(chainId), from), 'MetaMask의 네트워크 또는 계정이 바뀌었습니다.');
+    const record = { from, hash: null };
+    const previous = readRecord(chainId);
+    writeRecord(chainId, record);
+    announce('MetaMask에서 계약 생성 거래의 수수료와 네트워크를 확인해 주세요.');
+    try {
+      const hash = await rpc('eth_sendTransaction', { ...transaction, chainId, maxFeePerGas: feeCap, maxPriorityFeePerGas: '0x0' });
+      requireState(hashPattern.test(hash), '지갑에서 거래 해시를 받지 못했습니다.');
+      writeRecord(chainId, { from, hash });
+    } catch (error) {
+      if (Number(error.data?.originalError?.code ?? error.code) === 4001) {
+        writeRecord(chainId, previous);
+        await refresh(chainId);
+        announce('MetaMask에서 배포를 취소했습니다.');
+        return;
+      }
+      showRecord(chainId, record);
+      throw new Error('거래 전송 여부를 확인할 수 없습니다. MetaMask 활동에서 배포 거래를 확인해 주세요.');
+    }
+    await refresh(chainId);
+  }));
+
+  byId('recover').addEventListener('click', () => run(async (chainId) => {
+    await currentWallet(chainId);
+    const record = readRecord(chainId);
+    showRecord(chainId, record);
+    const hash = byId('recovery-hash').value.trim();
+    requireState(record && !record.hash && hashPattern.test(hash), '올바른 거래 해시를 입력해 주세요.');
+    const tx = await rpc('eth_getTransactionByHash', hash);
+    requireState(tx, '아직 네트워크에서 이 거래를 찾을 수 없습니다.');
+    verifyTransaction(tx, { ...record, hash }, chainId);
+    requireState(await rpc('eth_chainId') === chainId, 'MetaMask의 네트워크가 바뀌었습니다.');
+    writeRecord(chainId, { ...record, hash });
+    await refresh(chainId);
+  }));
+
+  byId('download').addEventListener('click', () => {
+    if (!result) return;
+    const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2) + '\n'], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `poker-channel-escrow-${result.chainId}.json`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  network.addEventListener('change', () => run(refresh));
+  byId('refresh').addEventListener('click', () => run(refresh));
+
+  if (location.protocol === 'file:') {
+    byId('file-help').hidden = false;
+    announce('로컬 주소에서 이 배포 페이지를 다시 열어 주세요.');
+  } else if (!deployment) {
+    announce('컴파일된 계약이 포함된 배포 페이지를 열어 주세요.', true);
+  } else if (!metamask || !navigator.locks) {
+    announce('MetaMask가 설치된 Chrome에서 로컬 배포 페이지를 열어 주세요.', true);
+  } else {
+    controls();
+    metamask.on?.('accountsChanged', () => run(refresh));
+    metamask.on?.('chainChanged', () => run(refresh));
+    run(refresh);
+  }
+</script>
+</body>
+</html>

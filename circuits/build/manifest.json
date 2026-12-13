@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "protocolVersion": 2,
+  "setup": "DEV ONLY",
+  "proofSystem": "groth16",
+  "pairingCurve": "bn128",
+  "sourceSha256": "cac78c214f9a39b22bbc27e79d2ad039b1730ff5d66221b40db7394d294bbef3",
+  "developmentPowersOfTau": {
+    "minimumPower": 18,
+    "sha256": "27709be5fcf3491e8fb457c2c4b3e527586556f1f87027897992c861b86e2e95"
+  },
+  "toolchain": {
+    "circom2": "0.2.22",
+    "circomlib": "2.0.5",
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.5"
+  },
+  "encoding": {
+    "scalarField": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+    "babyJubjubSuborder": "2736030358979909402780800718157159386076813972158567259200215660948447373041",
+    "publicValues": "canonical decimal field elements",
+    "point": "Baby Jubjub affine [x,y], fixed generator circomlib Base8",
+    "proof": "abi.encode(uint256[2] a,uint256[2][2] b,uint256[2] c); b in snarkjs Solidity order",
+    "ciphertext": [
+      "Rx",
+      "Ry",
+      "Sx",
+      "Sy"
+    ],
+    "hash": "circomlib Poseidon over BN254 Fr",
+    "contextTag": "Poseidon(1,ctx)",
+    "shuffleContextTag": "Poseidon(2,ctx,shufflerPkX,shufflerPkY,0)",
+    "deck": {
+      "size": 52,
+      "leafArity": 5,
+      "nodeArity": 2,
+      "treeSize": 64,
+      "padLeaf": "0",
+      "depth": 6
+    }
+  },
+  "circuits": {
+    "keyOwnership": {
+      "id": 1,
+      "publicSignals": [
+        "ctx",
+        "pkX",
+        "pkY",
+        "ctxTag"
+      ],
+      "artifacts": {
+        "r1cs": {
+          "path": "keyOwnership.r1cs",
+          "sha256": "332295c36a3f9c230ada511a865244f6be29c4a9b86a498960fffcfc8ef62a22"
+        },
+        "wasm": {
+          "path": "keyOwnership_js/keyOwnership.wasm",
+          "sha256": "6cc8f33b5750bcbc9482f1475729b0b480e93fcd2fedecf7258648d75620a222"
+        },
+        "zkey": {
+          "path": "keyOwnership.dev.zkey",
+          "sha256": "57192083fdb6764264632a0c701f5c6dc5b4d9910a0dd173e6d56ae5535cc685"
+        },
+        "vkey": {
+          "path": "keyOwnership.vkey.json",
+          "sha256": "a4a0b456b0e23b06443514955ec34bbc8ad47b457b3b2ba06461d4acd6eed8c2"
+        },
+        "solidity": {
+          "path": "keyOwnershipVerifier.sol",
+          "sha256": "9dcae483b13deefdc456d085a30ccea73bafba56d89bab9a4dc72bfae814b79c"
+        }
+      }
+    },
+    "shuffle": {
+      "id": 2,
+      "publicSignals": [
+        "ctx",
+        "prevRoot",
+        "nextRoot",
+        "jointPkX",
+        "jointPkY",
+        "ctxTag"
+      ],
+      "artifacts": {
+        "r1cs": {
+          "path": "shuffle.r1cs",
+          "sha256": "3fe0fd3339563570ea5f567e496cc713579372f7a5eb5f9811c1cb18916a266d"
+        },
+        "wasm": {
+          "path": "shuffle_js/shuffle.wasm",
+          "sha256": "4d71384e455642fa368c35d9395d1e2742364650ab949f9f0f1a9acf3363871b"
+        },
+        "zkey": {
+          "path": "shuffle.dev.zkey",
+          "sha256": "33f920ea6ee74d3918098f43bd1a9492f7a4234e4183b6198de50d58821d7ee4"
+        },
+        "vkey": {
+          "path": "shuffle.vkey.json",
+          "sha256": "ae18551ae4cfec999e2cb8979b9d6d6f1358e8faf92491be31df7a2e9580e1d9"
+        },
+        "solidity": {
+          "path": "shuffleVerifier.sol",
+          "sha256": "5932dfb502c408fde0206dedc56ddd3ce79ead8e3630f2628fb0608240f21b48"
+        }
+      }
+    },
+    "decryptShare": {
+      "id": 3,
+      "publicSignals": [
+        "ctx",
+        "deckRoot",
+        "index",
+        "pkX",
+        "pkY",
+        "Rx",
+        "Ry",
+        "Sx",
+        "Sy",
+        "shareX",
+        "shareY",
+        "ctxTag"
+      ],
+      "artifacts": {
+        "r1cs": {
+          "path": "decryptShare.r1cs",
+          "sha256": "ffb6d43555c5cf752073bd535258e8450a6f9e05c7c0248912f7bb4f8fd65698"
+        },
+        "wasm": {
+          "path": "decryptShare_js/decryptShare.wasm",
+          "sha256": "1f72d4fe09a51c7b7e5718208e58bed26f1e7b257d375741487eeb76dc152f7f"
+        },
+        "zkey": {
+          "path": "decryptShare.dev.zkey",
+          "sha256": "48bfe3bc2f1137635d707e4f380e4715e8ab47ae49ed9fd7fa044952e0857df8"
+        },
+        "vkey": {
+          "path": "decryptShare.vkey.json",
+          "sha256": "aad334f7da4bde1e1d692e32d707f07233f9f7093ac27030e0b2e95757011fe5"
+        },
+        "solidity": {
+          "path": "decryptShareVerifier.sol",
+          "sha256": "b183d3aca4aac8e30b2dfa4b0d765b0995fa0daef4c3c411aff607f41e4f3276"
+        }
+      }
+    }
+  }
+}

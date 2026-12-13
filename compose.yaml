@@ -1,0 +1,78 @@
+name: mental-poker-anvil
+services:
+  setup:
+    image: node:22-trixie-slim
+    volumes:
+      - ./circuits/build:/assets:ro
+      - proofs:/proofs
+      - ./coursework/setup-realm.mjs:/setup-realm.mjs:ro
+      - identity:/identity
+    working_dir: /identity
+    environment:
+      KC_HOME: /identity
+    command:
+      - sh
+      - -ec
+      - |
+        # Reassemble local proving artifacts without requiring git-lfs on the host.
+        cp -R /assets/*.json /assets/*.sol /assets/*_js /assets/keyOwnership.dev.zkey /assets/decryptShare.dev.zkey /proofs/
+        if [ -f /assets/shuffle.dev.zkey.part1 ]; then
+          cat /assets/shuffle.dev.zkey.part1 /assets/shuffle.dev.zkey.part2 /assets/shuffle.dev.zkey.part3 > /proofs/shuffle.dev.zkey.tmp
+        else
+          cp /assets/shuffle.dev.zkey /proofs/shuffle.dev.zkey.tmp
+        fi
+        node -p 'require("/proofs/manifest.json").circuits.shuffle.artifacts.zkey.sha256+"  /proofs/shuffle.dev.zkey.tmp"' | sha256sum -c -
+        mv /proofs/shuffle.dev.zkey.tmp /proofs/shuffle.dev.zkey
+        chmod -R a+rX /proofs
+        umask 077
+        mkdir -p .runtime
+        node /setup-realm.mjs
+        test -s data/import/study.json
+        chown -R 1000:1000 /identity
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.4.7
+    # Recreate Keycloak to import the renamed account when upgrading.
+    labels:
+      mental-poker.realm-version: "2"
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    volumes:
+      - identity:/identity:ro
+    environment:
+      JAVA_OPTS_APPEND: "-Xmx384m -XX:ActiveProcessorCount=2 --add-opens=java.base/java.lang=ALL-UNNAMED"
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        mkdir -p /opt/keycloak/data/import
+        cp /identity/data/import/study.json /opt/keycloak/data/import/
+        exec /opt/keycloak/bin/kc.sh start-dev --http-host=0.0.0.0 --http-port=9190 --hostname=http://127.0.0.1:9190 --import-realm
+    ports:
+      - "127.0.0.1:9190:9190"
+      - "127.0.0.1:9191:9191"
+      - "127.0.0.1:9192:9192"
+      - "127.0.0.1:5173:15173"
+      - "127.0.0.1:8545:18545"
+      - "127.0.0.1:8787:18787"
+  demo:
+    build: .
+    init: true
+    depends_on: [keycloak]
+    network_mode: service:keycloak
+    shm_size: 1gb
+    volumes:
+      - identity:/identity:ro
+      - proofs:/app/circuits/build:ro
+    environment:
+      COURSE_DOCKER: "1"
+      SAMPLE_GAME: "${SAMPLE_GAME:-1}"
+      NODE_OPTIONS: "--dns-result-order=ipv4first"
+    healthcheck:
+      test: ["CMD", "bash", "../docker/health.sh"]
+      interval: 10s
+      timeout: 5s
+      start_period: 15m
+      retries: 3
+volumes:
+  proofs:
+  identity:

@@ -1,0 +1,42 @@
+.DS_Store
+node_modules
+.env
+.env.*
+*.pem
+*.key
+out/
+cache/
+.design-cache/
+dist/
+coverage/
+__pycache__/
+
+# Isolated public release candidates (never commit ceremony/binary bundles).
+release-work/
+
+# Private/local operational data and proving/ceremony build products.
+.admission-db-*/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.keystore
+keystore/
+keystores/
+*.ptau
+*.zkey
+*.r1cs
+*.wtns
+verify-dist-*/
+
+coursework/.runtime/
+coursework/lib/
+coursework/.build/
+
+# Checked-in local Anvil demo artifacts, generated from development circuits only.
+!/contracts/out/
+!/contracts/out/**/*.json
+!/circuits/build/keyOwnership.dev.zkey
+!/circuits/build/decryptShare.dev.zkey
+/my-demo-results/
+/coursework/evidence/

@@ -1,0 +1,574 @@
+[
+  {
+    "label": "키 일괄 등록 테이블",
+    "tableAddress": "0x66DAc763d091AB6f90048482141FAB0aA9064421",
+    "deploymentBlock": 334979076,
+    "setup": "SOLO SEPOLIA DEMO",
+    "release": {
+      "schemaVersion": 1,
+      "manifestSha256": "ed4303738b148a23e9e74d527bd17bed677dfa90a3fafcdb490b455aaa34fdbe",
+      "deploymentBlockHash": "0xb989c85c9007e84e5b747859af0089cc4ff656d50e49c5512113d0a9023bb240",
+      "tableRuntimeKeccak256": "0x04d25dff390671f6c08cb0df58404a07b25e711e592387a7d94be79dc746231b",
+      "dependencies": {
+        "hash2": {
+          "address": "0xFF00906Bc31535Cf00dC61b1e7D86FF5c4F84Fff",
+          "runtimeKeccak256": "0x7efe508952bb660a63ba4db471d619752dbd3a8a2c620911b44518b30596d754"
+        },
+        "hash5": {
+          "address": "0xbB2C0CF72D1dcF1B329201CdAC071c81943E1972",
+          "runtimeKeccak256": "0x3ed0d6d499e90ce7be9a0046f68f8fca18aff531a9ae163f3124922751478d0f"
+        },
+        "keyVerifier": {
+          "address": "0x4aE4882a099f6a62A783e9537FB88cCde15Da83E",
+          "runtimeKeccak256": "0x43c6a3a6deeed534372f6aea108c434b75b8aa80d1d59a3f6bb4eef82aad51cf"
+        },
+        "shuffleVerifier": {
+          "address": "0x4D76CC7D0290C5A8364B9B82b04842270465A489",
+          "runtimeKeccak256": "0x6f20fdba7f558eb66c8012a9a4bcfbe8e745beb7e6f734d8aa701ddbe545408a"
+        },
+        "shareVerifier": {
+          "address": "0x42a5b2F3bC634747D230604Af8F5D2dac2b3Bdcf",
+          "runtimeKeccak256": "0xa8a45aff0f3db0cf9645001fa01847c9e552340e7a24fd5bec58957b6e2778af"
+        },
+        "library:src/PokerBabyJub.sol:PokerBabyJub": {
+          "address": "0x8D7D75e5Fdd58B4Fc16236F23b0977E84AaC7372",
+          "runtimeKeccak256": "0x960017c30c5bbb3ec09df58bd2fca2c10714807222ef47be97522692bd86c6ea"
+        },
+        "library:src/PokerHandRank.sol:PokerHandRank": {
+          "address": "0xd2932d4F7aEfb8Bf42015d91F5f7FEC9C71a9F54",
+          "runtimeKeccak256": "0x1b6c7da3968e52db0ea2ab63ee972a7f91ad0b820d815e1fa60b2b5b24b83ad1"
+        },
+        "library:src/PokerBetting.sol:PokerBetting": {
+          "address": "0x5C75b6Ea92FE4919E5323091be93481b1EF970ea",
+          "runtimeKeccak256": "0xe85a294f7d09f50d1575607c650328e6ec83fedc6e62f4dc0d8ecdd193c7a75b"
+        },
+        "library:src/PokerEscrow.sol:PokerEscrow": {
+          "address": "0x955cCB7cc38Ae6C28d1e99c96Bd47668502aa220",
+          "runtimeKeccak256": "0x87102455443bfcdef858e8a385ad17c1815a3d77817aa306facc344c8735c336"
+        },
+        "library:src/PokerShareRound.sol:PokerShareRound": {
+          "address": "0x1088e0E32bd6dDc8E980aC2F520959e4fb389bd6",
+          "runtimeKeccak256": "0x33dd1eb16f78ae3bb30907a4dc5e38134dda472c3ebfc6d4b6cb5c32d9a9a64b"
+        },
+        "library:src/PokerShuffleChain.sol:PokerShuffleChain": {
+          "address": "0x10c9D6D0678EA3ccd7496Ae82717CacAf63646cb",
+          "runtimeKeccak256": "0x175ca2abf8065c6898208aa2a499aa34dd0539d3d5a5391a3109f3637e57ec55"
+        },
+        "sessionRelay": {
+          "address": "0x75A92A2F0a101e39392dfd877c3ff8b15FdA65dF",
+          "runtimeKeccak256": "0x877aaefb0a3561329bc83e7fea997cb2d9ee3e0dcf97f4c92957ef0466c511b1"
+        },
+        "library:src/PokerShowdownLock.sol:PokerShowdownLock": {
+          "address": "0x8E295F3e7386E6D6fe1D920dc7C7F3010924C853",
+          "runtimeKeccak256": "0x8101463289eb280511a120904a42c182d93932aa157668ebef2ae54ed5a7dbb2"
+        }
+      },
+      "checkpointMode": "sepolia-browser-rpc-v1"
+    }
+  },
+  {
+    "label": "로비 담보 테이블",
+    "tableAddress": "0xbAFC39C86D501f002746dA3Cfa90E3d903E2F88D",
+    "deploymentBlock": 334732535,
+    "setup": "SOLO SEPOLIA DEMO",
+    "release": {
+      "schemaVersion": 1,
+      "manifestSha256": "fb9d265822a4f2d459e2a24cc33f47622b9bb73b75732cf6e6b93eccee3201c6",
+      "deploymentBlockHash": "0xfb894789fce85ba8f0a1bf880d3c511d83234f24de4ae1a8a8b2884aaa8613a9",
+      "tableRuntimeKeccak256": "0xf467aab7146c83f11ae020a28c6ee8138e3ff21e3ebb2f68a5d2e1e2a1aa5937",
+      "dependencies": {
+        "hash2": {
+          "address": "0xFF00906Bc31535Cf00dC61b1e7D86FF5c4F84Fff",
+          "runtimeKeccak256": "0x7efe508952bb660a63ba4db471d619752dbd3a8a2c620911b44518b30596d754"
+        },
+        "hash5": {
+          "address": "0xbB2C0CF72D1dcF1B329201CdAC071c81943E1972",
+          "runtimeKeccak256": "0x3ed0d6d499e90ce7be9a0046f68f8fca18aff531a9ae163f3124922751478d0f"
+        },
+        "keyVerifier": {
+          "address": "0x4aE4882a099f6a62A783e9537FB88cCde15Da83E",
+          "runtimeKeccak256": "0x43c6a3a6deeed534372f6aea108c434b75b8aa80d1d59a3f6bb4eef82aad51cf"
+        },
+        "shuffleVerifier": {
+          "address": "0xEE0aD43FB0f54e5B333E8723E32aEF2Dc1B48FaD",
+          "runtimeKeccak256": "0xca64f16be8dd84fe036b9acdf148d67590b4700b4c74e88501b1425f4418259c"
+        },
+        "shareVerifier": {
+          "address": "0x42a5b2F3bC634747D230604Af8F5D2dac2b3Bdcf",
+          "runtimeKeccak256": "0xa8a45aff0f3db0cf9645001fa01847c9e552340e7a24fd5bec58957b6e2778af"
+        },
+        "library:src/PokerBabyJub.sol:PokerBabyJub": {
+          "address": "0x8D7D75e5Fdd58B4Fc16236F23b0977E84AaC7372",
+          "runtimeKeccak256": "0x960017c30c5bbb3ec09df58bd2fca2c10714807222ef47be97522692bd86c6ea"
+        },
+        "library:src/PokerHandRank.sol:PokerHandRank": {
+          "address": "0xd2932d4F7aEfb8Bf42015d91F5f7FEC9C71a9F54",
+          "runtimeKeccak256": "0x1b6c7da3968e52db0ea2ab63ee972a7f91ad0b820d815e1fa60b2b5b24b83ad1"
+        },
+        "library:src/PokerBetting.sol:PokerBetting": {
+          "address": "0x5C75b6Ea92FE4919E5323091be93481b1EF970ea",
+          "runtimeKeccak256": "0xe85a294f7d09f50d1575607c650328e6ec83fedc6e62f4dc0d8ecdd193c7a75b"
+        },
+        "library:src/PokerEscrow.sol:PokerEscrow": {
+          "address": "0x955cCB7cc38Ae6C28d1e99c96Bd47668502aa220",
+          "runtimeKeccak256": "0x87102455443bfcdef858e8a385ad17c1815a3d77817aa306facc344c8735c336"
+        },
+        "library:src/PokerShareRound.sol:PokerShareRound": {
+          "address": "0x1088e0E32bd6dDc8E980aC2F520959e4fb389bd6",
+          "runtimeKeccak256": "0x33dd1eb16f78ae3bb30907a4dc5e38134dda472c3ebfc6d4b6cb5c32d9a9a64b"
+        },
+        "library:src/PokerShuffleChain.sol:PokerShuffleChain": {
+          "address": "0x1a2Fa527E7342bf75EcB1E5B1563d1f4e9567718",
+          "runtimeKeccak256": "0x5fa6a4fd3fb813806377dc66e0f273418b8e7c921b7313710d13a46db278718d"
+        },
+        "sessionRelay": {
+          "address": "0x2592220a495E5aFcc2A4Bd95a6de2a259419190D",
+          "runtimeKeccak256": "0xb8ba0f243f7786fdc0382c28a1b74f59211ac04dc933e6901177d999fde09667"
+        },
+        "library:src/PokerShowdownLock.sol:PokerShowdownLock": {
+          "address": "0x877618e7B56072D134aD36a8D25499E46F524A46",
+          "runtimeKeccak256": "0xb0cedb8638577ea9ead57d37ff24c32e1b28d2199331a9b78e1a86ab58560b20"
+        }
+      },
+      "checkpointMode": "sepolia-browser-rpc-v1"
+    }
+  },
+  {
+    "label": "연속 핸드 테이블",
+    "tableAddress": "0x7e3f4d22Fb6df4Ca56dABe64A02d3D8baA165D5a",
+    "deploymentBlock": 334698314,
+    "setup": "SOLO SEPOLIA DEMO",
+    "release": {
+      "schemaVersion": 1,
+      "manifestSha256": "fb9d265822a4f2d459e2a24cc33f47622b9bb73b75732cf6e6b93eccee3201c6",
+      "deploymentBlockHash": "0xfc022d418a5c0158616760513edd06b48978d82cfd6f817a450e7801bf2f5143",
+      "tableRuntimeKeccak256": "0xec4d0cfc66352e14634c8e984a97bbe5cc0b2fd311524b66c6af56a855386463",
+      "dependencies": {
+        "hash2": {
+          "address": "0xFF00906Bc31535Cf00dC61b1e7D86FF5c4F84Fff",
+          "runtimeKeccak256": "0x7efe508952bb660a63ba4db471d619752dbd3a8a2c620911b44518b30596d754"
+        },
+        "hash5": {
+          "address": "0xbB2C0CF72D1dcF1B329201CdAC071c81943E1972",
+          "runtimeKeccak256": "0x3ed0d6d499e90ce7be9a0046f68f8fca18aff531a9ae163f3124922751478d0f"
+        },
+        "keyVerifier": {
+          "address": "0x4aE4882a099f6a62A783e9537FB88cCde15Da83E",
+          "runtimeKeccak256": "0x43c6a3a6deeed534372f6aea108c434b75b8aa80d1d59a3f6bb4eef82aad51cf"
+        },
+        "shuffleVerifier": {
+          "address": "0xEE0aD43FB0f54e5B333E8723E32aEF2Dc1B48FaD",
+          "runtimeKeccak256": "0xca64f16be8dd84fe036b9acdf148d67590b4700b4c74e88501b1425f4418259c"
+        },
+        "shareVerifier": {
+          "address": "0x42a5b2F3bC634747D230604Af8F5D2dac2b3Bdcf",
+          "runtimeKeccak256": "0xa8a45aff0f3db0cf9645001fa01847c9e552340e7a24fd5bec58957b6e2778af"
+        },
+        "library:src/PokerBabyJub.sol:PokerBabyJub": {
+          "address": "0x8D7D75e5Fdd58B4Fc16236F23b0977E84AaC7372",
+          "runtimeKeccak256": "0x960017c30c5bbb3ec09df58bd2fca2c10714807222ef47be97522692bd86c6ea"
+        },
+        "library:src/PokerHandRank.sol:PokerHandRank": {
+          "address": "0xd2932d4F7aEfb8Bf42015d91F5f7FEC9C71a9F54",
+          "runtimeKeccak256": "0x1b6c7da3968e52db0ea2ab63ee972a7f91ad0b820d815e1fa60b2b5b24b83ad1"
+        },
+        "library:src/PokerBetting.sol:PokerBetting": {
+          "address": "0x5C75b6Ea92FE4919E5323091be93481b1EF970ea",
+          "runtimeKeccak256": "0xe85a294f7d09f50d1575607c650328e6ec83fedc6e62f4dc0d8ecdd193c7a75b"
+        },
+        "library:src/PokerEscrow.sol:PokerEscrow": {
+          "address": "0x955cCB7cc38Ae6C28d1e99c96Bd47668502aa220",
+          "runtimeKeccak256": "0x87102455443bfcdef858e8a385ad17c1815a3d77817aa306facc344c8735c336"
+        },
+        "library:src/PokerShareRound.sol:PokerShareRound": {
+          "address": "0x1088e0E32bd6dDc8E980aC2F520959e4fb389bd6",
+          "runtimeKeccak256": "0x33dd1eb16f78ae3bb30907a4dc5e38134dda472c3ebfc6d4b6cb5c32d9a9a64b"
+        },
+        "library:src/PokerShuffleChain.sol:PokerShuffleChain": {
+          "address": "0x1a2Fa527E7342bf75EcB1E5B1563d1f4e9567718",
+          "runtimeKeccak256": "0x5fa6a4fd3fb813806377dc66e0f273418b8e7c921b7313710d13a46db278718d"
+        },
+        "sessionRelay": {
+          "address": "0xA6C9a56B4f7eB663fd526Fe995777C66c7f11B1e",
+          "runtimeKeccak256": "0xf4ef816d13a6235dcdcbfdb9603804452e30dbb8957fc47849b9ae1dcd093bae"
+        },
+        "library:src/PokerShowdownLock.sol:PokerShowdownLock": {
+          "address": "0xE01fd814143baC1b8939C094F9188Ecc94b2D1A5",
+          "runtimeKeccak256": "0x6503dce0a29fcff8de7f8eb928139e86e650537fcbae08e5892264ae077241a9"
+        }
+      },
+      "checkpointMode": "sepolia-browser-rpc-v1"
+    }
+  },
+  {
+    "label": "쇼다운 복구 테이블",
+    "tableAddress": "0xd7Ec9209AEA57bF7020aA92c8af67ff2310657E5",
+    "deploymentBlock": 334682167,
+    "setup": "SOLO SEPOLIA DEMO",
+    "release": {
+      "schemaVersion": 1,
+      "manifestSha256": "fb9d265822a4f2d459e2a24cc33f47622b9bb73b75732cf6e6b93eccee3201c6",
+      "deploymentBlockHash": "0x0bcd7cf8c4a342aabc34b3d9113e164b0905d021d94e8bfd90ebf9080b245998",
+      "tableRuntimeKeccak256": "0xebf8a7834e4d00b67be2830e492e92f07955907d2a981ffb264c8582d25a80a3",
+      "dependencies": {
+        "hash2": {
+          "address": "0xFF00906Bc31535Cf00dC61b1e7D86FF5c4F84Fff",
+          "runtimeKeccak256": "0x7efe508952bb660a63ba4db471d619752dbd3a8a2c620911b44518b30596d754"
+        },
+        "hash5": {
+          "address": "0xbB2C0CF72D1dcF1B329201CdAC071c81943E1972",
+          "runtimeKeccak256": "0x3ed0d6d499e90ce7be9a0046f68f8fca18aff531a9ae163f3124922751478d0f"
+        },
+        "keyVerifier": {
+          "address": "0x4aE4882a099f6a62A783e9537FB88cCde15Da83E",
+          "runtimeKeccak256": "0x43c6a3a6deeed534372f6aea108c434b75b8aa80d1d59a3f6bb4eef82aad51cf"
+        },
+        "shuffleVerifier": {
+          "address": "0xEE0aD43FB0f54e5B333E8723E32aEF2Dc1B48FaD",
+          "runtimeKeccak256": "0xca64f16be8dd84fe036b9acdf148d67590b4700b4c74e88501b1425f4418259c"
+        },
+        "shareVerifier": {
+          "address": "0x42a5b2F3bC634747D230604Af8F5D2dac2b3Bdcf",
+          "runtimeKeccak256": "0xa8a45aff0f3db0cf9645001fa01847c9e552340e7a24fd5bec58957b6e2778af"
+        },
+        "library:src/PokerBabyJub.sol:PokerBabyJub": {
+          "address": "0x8D7D75e5Fdd58B4Fc16236F23b0977E84AaC7372",
+          "runtimeKeccak256": "0x960017c30c5bbb3ec09df58bd2fca2c10714807222ef47be97522692bd86c6ea"
+        },
+        "library:src/PokerHandRank.sol:PokerHandRank": {
+          "address": "0xd2932d4F7aEfb8Bf42015d91F5f7FEC9C71a9F54",
+          "runtimeKeccak256": "0x1b6c7da3968e52db0ea2ab63ee972a7f91ad0b820d815e1fa60b2b5b24b83ad1"
+        },
+        "library:src/PokerBetting.sol:PokerBetting": {
+          "address": "0x5C75b6Ea92FE4919E5323091be93481b1EF970ea",
+          "runtimeKeccak256": "0xe85a294f7d09f50d1575607c650328e6ec83fedc6e62f4dc0d8ecdd193c7a75b"
+        },
+        "library:src/PokerEscrow.sol:PokerEscrow": {
+          "address": "0x955cCB7cc38Ae6C28d1e99c96Bd47668502aa220",
+          "runtimeKeccak256": "0x87102455443bfcdef858e8a385ad17c1815a3d77817aa306facc344c8735c336"
+        },
+        "library:src/PokerShareRound.sol:PokerShareRound": {
+          "address": "0x1088e0E32bd6dDc8E980aC2F520959e4fb389bd6",
+          "runtimeKeccak256": "0x33dd1eb16f78ae3bb30907a4dc5e38134dda472c3ebfc6d4b6cb5c32d9a9a64b"
+        },
+        "library:src/PokerShuffleChain.sol:PokerShuffleChain": {
+          "address": "0x1a2Fa527E7342bf75EcB1E5B1563d1f4e9567718",
+          "runtimeKeccak256": "0x5fa6a4fd3fb813806377dc66e0f273418b8e7c921b7313710d13a46db278718d"
+        },
+        "sessionRelay": {
+          "address": "0x2953d4BeC8C8421aB795ccf09512A33D614Ae209",
+          "runtimeKeccak256": "0xe03b8932d155e0f80310b50a1cfe6bed2b747dc503091520d085f3a99cf65a5f"
+        },
+        "library:src/PokerShowdownLock.sol:PokerShowdownLock": {
+          "address": "0xa56528291b23c36E819BAC1349d2cc5C2B1Dd406",
+          "runtimeKeccak256": "0x4239e0356eb86040f2b9de2190889c8aab98d4834b228c9ed77ed0637d3e9377"
+        }
+      },
+      "checkpointMode": "sepolia-browser-rpc-v1"
+    }
+  },
+  {
+    "label": "가스 예산 테이블",
+    "tableAddress": "0x51180e3E5499473a74125f953Ae200c1DD6DdA5F",
+    "deploymentBlock": 334653126,
+    "setup": "SOLO SEPOLIA DEMO",
+    "release": {
+      "schemaVersion": 1,
+      "manifestSha256": "fb9d265822a4f2d459e2a24cc33f47622b9bb73b75732cf6e6b93eccee3201c6",
+      "deploymentBlockHash": "0xd7ec3cddc2424e8fb693194247646b80ba11a411bcf667b0c2d5d47af7703108",
+      "tableRuntimeKeccak256": "0xc908c6b5d60e74113d937f2766d28dd330df5ee788c0739f20b967c47964a13b",
+      "dependencies": {
+        "hash2": {
+          "address": "0xFF00906Bc31535Cf00dC61b1e7D86FF5c4F84Fff",
+          "runtimeKeccak256": "0x7efe508952bb660a63ba4db471d619752dbd3a8a2c620911b44518b30596d754"
+        },
+        "hash5": {
+          "address": "0xbB2C0CF72D1dcF1B329201CdAC071c81943E1972",
+          "runtimeKeccak256": "0x3ed0d6d499e90ce7be9a0046f68f8fca18aff531a9ae163f3124922751478d0f"
+        },
+        "keyVerifier": {
+          "address": "0x4aE4882a099f6a62A783e9537FB88cCde15Da83E",
+          "runtimeKeccak256": "0x43c6a3a6deeed534372f6aea108c434b75b8aa80d1d59a3f6bb4eef82aad51cf"
+        },
+        "shuffleVerifier": {
+          "address": "0xEE0aD43FB0f54e5B333E8723E32aEF2Dc1B48FaD",
+          "runtimeKeccak256": "0xca64f16be8dd84fe036b9acdf148d67590b4700b4c74e88501b1425f4418259c"
+        },
+        "shareVerifier": {
+          "address": "0x42a5b2F3bC634747D230604Af8F5D2dac2b3Bdcf",
+          "runtimeKeccak256": "0xa8a45aff0f3db0cf9645001fa01847c9e552340e7a24fd5bec58957b6e2778af"
+        },
+        "library:src/PokerBabyJub.sol:PokerBabyJub": {
+          "address": "0x8D7D75e5Fdd58B4Fc16236F23b0977E84AaC7372",
+          "runtimeKeccak256": "0x960017c30c5bbb3ec09df58bd2fca2c10714807222ef47be97522692bd86c6ea"
+        },
+        "library:src/PokerHandRank.sol:PokerHandRank": {
+          "address": "0xd2932d4F7aEfb8Bf42015d91F5f7FEC9C71a9F54",
+          "runtimeKeccak256": "0x1b6c7da3968e52db0ea2ab63ee972a7f91ad0b820d815e1fa60b2b5b24b83ad1"
+        },
+        "library:src/PokerBetting.sol:PokerBetting": {
+          "address": "0x5C75b6Ea92FE4919E5323091be93481b1EF970ea",
+          "runtimeKeccak256": "0xe85a294f7d09f50d1575607c650328e6ec83fedc6e62f4dc0d8ecdd193c7a75b"
+        },
+        "library:src/PokerEscrow.sol:PokerEscrow": {
+          "address": "0x955cCB7cc38Ae6C28d1e99c96Bd47668502aa220",
+          "runtimeKeccak256": "0x87102455443bfcdef858e8a385ad17c1815a3d77817aa306facc344c8735c336"
+        },
+        "library:src/PokerShareRound.sol:PokerShareRound": {
+          "address": "0x1088e0E32bd6dDc8E980aC2F520959e4fb389bd6",
+          "runtimeKeccak256": "0x33dd1eb16f78ae3bb30907a4dc5e38134dda472c3ebfc6d4b6cb5c32d9a9a64b"
+        },
+        "library:src/PokerShuffleChain.sol:PokerShuffleChain": {
+          "address": "0x1a2Fa527E7342bf75EcB1E5B1563d1f4e9567718",
+          "runtimeKeccak256": "0x5fa6a4fd3fb813806377dc66e0f273418b8e7c921b7313710d13a46db278718d"
+        },
+        "sessionRelay": {
+          "address": "0xFAcbf479CfA06838F73F52d5f5358CEeA0f405AD",
+          "runtimeKeccak256": "0x085a7dfb71d584806e468d7d97b62571b2894924d164636ef4aaa2e36c03c7c4"
+        }
+      },
+      "checkpointMode": "sepolia-browser-rpc-v1"
+    }
+  },
+  {
+    "label": "세션 키 테이블",
+    "tableAddress": "0x9A3B177198fe4Dc645279e99d071C21c01248c50",
+    "deploymentBlock": 334645267,
+    "setup": "SOLO SEPOLIA DEMO",
+    "release": {
+      "schemaVersion": 1,
+      "manifestSha256": "fb9d265822a4f2d459e2a24cc33f47622b9bb73b75732cf6e6b93eccee3201c6",
+      "deploymentBlockHash": "0x6454ecc81aaf69c786fb22eeac1499eb9a16bdc89fbd24b9ed7e808f0d08654b",
+      "tableRuntimeKeccak256": "0xd1a8af2a4647040de3f5d7cbe376a24b71cf9c53487049329b6645a8fa21ed79",
+      "dependencies": {
+        "hash2": {
+          "address": "0xFF00906Bc31535Cf00dC61b1e7D86FF5c4F84Fff",
+          "runtimeKeccak256": "0x7efe508952bb660a63ba4db471d619752dbd3a8a2c620911b44518b30596d754"
+        },
+        "hash5": {
+          "address": "0xbB2C0CF72D1dcF1B329201CdAC071c81943E1972",
+          "runtimeKeccak256": "0x3ed0d6d499e90ce7be9a0046f68f8fca18aff531a9ae163f3124922751478d0f"
+        },
+        "keyVerifier": {
+          "address": "0x4aE4882a099f6a62A783e9537FB88cCde15Da83E",
+          "runtimeKeccak256": "0x43c6a3a6deeed534372f6aea108c434b75b8aa80d1d59a3f6bb4eef82aad51cf"
+        },
+        "shuffleVerifier": {
+          "address": "0xEE0aD43FB0f54e5B333E8723E32aEF2Dc1B48FaD",
+          "runtimeKeccak256": "0xca64f16be8dd84fe036b9acdf148d67590b4700b4c74e88501b1425f4418259c"
+        },
+        "shareVerifier": {
+          "address": "0x42a5b2F3bC634747D230604Af8F5D2dac2b3Bdcf",
+          "runtimeKeccak256": "0xa8a45aff0f3db0cf9645001fa01847c9e552340e7a24fd5bec58957b6e2778af"
+        },
+        "library:src/PokerBabyJub.sol:PokerBabyJub": {
+          "address": "0x8D7D75e5Fdd58B4Fc16236F23b0977E84AaC7372",
+          "runtimeKeccak256": "0x960017c30c5bbb3ec09df58bd2fca2c10714807222ef47be97522692bd86c6ea"
+        },
+        "library:src/PokerHandRank.sol:PokerHandRank": {
+          "address": "0xd2932d4F7aEfb8Bf42015d91F5f7FEC9C71a9F54",
+          "runtimeKeccak256": "0x1b6c7da3968e52db0ea2ab63ee972a7f91ad0b820d815e1fa60b2b5b24b83ad1"
+        },
+        "library:src/PokerBetting.sol:PokerBetting": {
+          "address": "0x5C75b6Ea92FE4919E5323091be93481b1EF970ea",
+          "runtimeKeccak256": "0xe85a294f7d09f50d1575607c650328e6ec83fedc6e62f4dc0d8ecdd193c7a75b"
+        },
+        "library:src/PokerEscrow.sol:PokerEscrow": {
+          "address": "0x955cCB7cc38Ae6C28d1e99c96Bd47668502aa220",
+          "runtimeKeccak256": "0x87102455443bfcdef858e8a385ad17c1815a3d77817aa306facc344c8735c336"
+        },
+        "library:src/PokerShareRound.sol:PokerShareRound": {
+          "address": "0x1088e0E32bd6dDc8E980aC2F520959e4fb389bd6",
+          "runtimeKeccak256": "0x33dd1eb16f78ae3bb30907a4dc5e38134dda472c3ebfc6d4b6cb5c32d9a9a64b"
+        },
+        "library:src/PokerShuffleChain.sol:PokerShuffleChain": {
+          "address": "0x1a2Fa527E7342bf75EcB1E5B1563d1f4e9567718",
+          "runtimeKeccak256": "0x5fa6a4fd3fb813806377dc66e0f273418b8e7c921b7313710d13a46db278718d"
+        },
+        "sessionRelay": {
+          "address": "0xdfA5af983FB4725076D24F9BFc19bF1c0487d58a",
+          "runtimeKeccak256": "0x1a2562d29cda6db157cbd972eddb894451ba3594f7dd34843688bb799d4c6f90"
+        }
+      },
+      "checkpointMode": "sepolia-browser-rpc-v1"
+    }
+  },
+  {
+    "label": "예치 환불 테이블",
+    "tableAddress": "0x29feB7574A3CcA79701396DEdF13072e00E53563",
+    "deploymentBlock": 334628283,
+    "setup": "SOLO SEPOLIA DEMO",
+    "release": {
+      "schemaVersion": 1,
+      "manifestSha256": "fb9d265822a4f2d459e2a24cc33f47622b9bb73b75732cf6e6b93eccee3201c6",
+      "deploymentBlockHash": "0x7c4530b5f1c413ea6cbb42b912f675478315b3e544cda774548e9a5a1049ba34",
+      "tableRuntimeKeccak256": "0x8e3d3d089b337f77ed1a1e687111ff912387282b1fa1c828f4d929fe16dd8011",
+      "dependencies": {
+        "hash2": {
+          "address": "0xFF00906Bc31535Cf00dC61b1e7D86FF5c4F84Fff",
+          "runtimeKeccak256": "0x7efe508952bb660a63ba4db471d619752dbd3a8a2c620911b44518b30596d754"
+        },
+        "hash5": {
+          "address": "0xbB2C0CF72D1dcF1B329201CdAC071c81943E1972",
+          "runtimeKeccak256": "0x3ed0d6d499e90ce7be9a0046f68f8fca18aff531a9ae163f3124922751478d0f"
+        },
+        "keyVerifier": {
+          "address": "0x4aE4882a099f6a62A783e9537FB88cCde15Da83E",
+          "runtimeKeccak256": "0x43c6a3a6deeed534372f6aea108c434b75b8aa80d1d59a3f6bb4eef82aad51cf"
+        },
+        "shuffleVerifier": {
+          "address": "0xEE0aD43FB0f54e5B333E8723E32aEF2Dc1B48FaD",
+          "runtimeKeccak256": "0xca64f16be8dd84fe036b9acdf148d67590b4700b4c74e88501b1425f4418259c"
+        },
+        "shareVerifier": {
+          "address": "0x42a5b2F3bC634747D230604Af8F5D2dac2b3Bdcf",
+          "runtimeKeccak256": "0xa8a45aff0f3db0cf9645001fa01847c9e552340e7a24fd5bec58957b6e2778af"
+        },
+        "library:src/PokerBabyJub.sol:PokerBabyJub": {
+          "address": "0x8D7D75e5Fdd58B4Fc16236F23b0977E84AaC7372",
+          "runtimeKeccak256": "0x960017c30c5bbb3ec09df58bd2fca2c10714807222ef47be97522692bd86c6ea"
+        },
+        "library:src/PokerHandRank.sol:PokerHandRank": {
+          "address": "0xd2932d4F7aEfb8Bf42015d91F5f7FEC9C71a9F54",
+          "runtimeKeccak256": "0x1b6c7da3968e52db0ea2ab63ee972a7f91ad0b820d815e1fa60b2b5b24b83ad1"
+        },
+        "library:src/PokerBetting.sol:PokerBetting": {
+          "address": "0x5C75b6Ea92FE4919E5323091be93481b1EF970ea",
+          "runtimeKeccak256": "0xe85a294f7d09f50d1575607c650328e6ec83fedc6e62f4dc0d8ecdd193c7a75b"
+        },
+        "library:src/PokerEscrow.sol:PokerEscrow": {
+          "address": "0x955cCB7cc38Ae6C28d1e99c96Bd47668502aa220",
+          "runtimeKeccak256": "0x87102455443bfcdef858e8a385ad17c1815a3d77817aa306facc344c8735c336"
+        },
+        "library:src/PokerShareRound.sol:PokerShareRound": {
+          "address": "0x5B9B1A57A8297B6e8BDB2A89CC961A77DCA1F322",
+          "runtimeKeccak256": "0xd1c06c958655a26150db2fd6cb81436d507fa62c2793a612b071e6bac9dfdca3"
+        },
+        "library:src/PokerShuffleChain.sol:PokerShuffleChain": {
+          "address": "0x1a2Fa527E7342bf75EcB1E5B1563d1f4e9567718",
+          "runtimeKeccak256": "0x5fa6a4fd3fb813806377dc66e0f273418b8e7c921b7313710d13a46db278718d"
+        }
+      },
+      "checkpointMode": "sepolia-browser-rpc-v1"
+    }
+  },
+  {
+    "label": "대기열 테이블",
+    "tableAddress": "0xe8718639C54b0e77689E08bBE594a1f0fE4cE9AE",
+    "deploymentBlock": 334299265,
+    "setup": "SOLO SEPOLIA DEMO",
+    "release": {
+      "schemaVersion": 1,
+      "manifestSha256": "fb9d265822a4f2d459e2a24cc33f47622b9bb73b75732cf6e6b93eccee3201c6",
+      "deploymentBlockHash": "0xe6e0cc4ea668b83e4a53d694872ed5b709b1fc0acbb6478fe83790bdd88c0fea",
+      "tableRuntimeKeccak256": "0x6d30f4c38c971da30a5c2a036f1a39bd42b2847515cdd262fb2349ad202d2148",
+      "dependencies": {
+        "hash2": {
+          "address": "0xFF00906Bc31535Cf00dC61b1e7D86FF5c4F84Fff",
+          "runtimeKeccak256": "0x7efe508952bb660a63ba4db471d619752dbd3a8a2c620911b44518b30596d754"
+        },
+        "hash5": {
+          "address": "0xbB2C0CF72D1dcF1B329201CdAC071c81943E1972",
+          "runtimeKeccak256": "0x3ed0d6d499e90ce7be9a0046f68f8fca18aff531a9ae163f3124922751478d0f"
+        },
+        "keyVerifier": {
+          "address": "0x4aE4882a099f6a62A783e9537FB88cCde15Da83E",
+          "runtimeKeccak256": "0x43c6a3a6deeed534372f6aea108c434b75b8aa80d1d59a3f6bb4eef82aad51cf"
+        },
+        "shuffleVerifier": {
+          "address": "0xEE0aD43FB0f54e5B333E8723E32aEF2Dc1B48FaD",
+          "runtimeKeccak256": "0xca64f16be8dd84fe036b9acdf148d67590b4700b4c74e88501b1425f4418259c"
+        },
+        "shareVerifier": {
+          "address": "0x42a5b2F3bC634747D230604Af8F5D2dac2b3Bdcf",
+          "runtimeKeccak256": "0xa8a45aff0f3db0cf9645001fa01847c9e552340e7a24fd5bec58957b6e2778af"
+        },
+        "library:src/PokerBabyJub.sol:PokerBabyJub": {
+          "address": "0x8D7D75e5Fdd58B4Fc16236F23b0977E84AaC7372",
+          "runtimeKeccak256": "0x960017c30c5bbb3ec09df58bd2fca2c10714807222ef47be97522692bd86c6ea"
+        },
+        "library:src/PokerHandRank.sol:PokerHandRank": {
+          "address": "0xd2932d4F7aEfb8Bf42015d91F5f7FEC9C71a9F54",
+          "runtimeKeccak256": "0x1b6c7da3968e52db0ea2ab63ee972a7f91ad0b820d815e1fa60b2b5b24b83ad1"
+        },
+        "library:src/PokerBetting.sol:PokerBetting": {
+          "address": "0x5C75b6Ea92FE4919E5323091be93481b1EF970ea",
+          "runtimeKeccak256": "0xe85a294f7d09f50d1575607c650328e6ec83fedc6e62f4dc0d8ecdd193c7a75b"
+        },
+        "library:src/PokerEscrow.sol:PokerEscrow": {
+          "address": "0x955cCB7cc38Ae6C28d1e99c96Bd47668502aa220",
+          "runtimeKeccak256": "0x87102455443bfcdef858e8a385ad17c1815a3d77817aa306facc344c8735c336"
+        },
+        "library:src/PokerShareRound.sol:PokerShareRound": {
+          "address": "0x5B9B1A57A8297B6e8BDB2A89CC961A77DCA1F322",
+          "runtimeKeccak256": "0xd1c06c958655a26150db2fd6cb81436d507fa62c2793a612b071e6bac9dfdca3"
+        },
+        "library:src/PokerShuffleChain.sol:PokerShuffleChain": {
+          "address": "0x1a2Fa527E7342bf75EcB1E5B1563d1f4e9567718",
+          "runtimeKeccak256": "0x5fa6a4fd3fb813806377dc66e0f273418b8e7c921b7313710d13a46db278718d"
+        }
+      },
+      "checkpointMode": "sepolia-player-node-v1"
+    }
+  },
+  {
+    "label": "첫 시연 테이블",
+    "tableAddress": "0x538a35b52F8020A46e2fb8786210F7C93b3728D1",
+    "deploymentBlock": 334176066,
+    "setup": "SOLO SEPOLIA DEMO",
+    "release": {
+      "schemaVersion": 1,
+      "manifestSha256": "fb9d265822a4f2d459e2a24cc33f47622b9bb73b75732cf6e6b93eccee3201c6",
+      "deploymentBlockHash": "0x4a8e2eaad75f5add72c60d568b6ab85ecf63f02f650a1c7141207ae28f7aa699",
+      "tableRuntimeKeccak256": "0x38a887beccfa604fa97662702b62f0224bc0c87b33f4b7e7651aee9595aeb864",
+      "dependencies": {
+        "hash2": {
+          "address": "0xFF00906Bc31535Cf00dC61b1e7D86FF5c4F84Fff",
+          "runtimeKeccak256": "0x7efe508952bb660a63ba4db471d619752dbd3a8a2c620911b44518b30596d754"
+        },
+        "hash5": {
+          "address": "0xbB2C0CF72D1dcF1B329201CdAC071c81943E1972",
+          "runtimeKeccak256": "0x3ed0d6d499e90ce7be9a0046f68f8fca18aff531a9ae163f3124922751478d0f"
+        },
+        "keyVerifier": {
+          "address": "0x4aE4882a099f6a62A783e9537FB88cCde15Da83E",
+          "runtimeKeccak256": "0x43c6a3a6deeed534372f6aea108c434b75b8aa80d1d59a3f6bb4eef82aad51cf"
+        },
+        "shuffleVerifier": {
+          "address": "0xEE0aD43FB0f54e5B333E8723E32aEF2Dc1B48FaD",
+          "runtimeKeccak256": "0xca64f16be8dd84fe036b9acdf148d67590b4700b4c74e88501b1425f4418259c"
+        },
+        "shareVerifier": {
+          "address": "0x42a5b2F3bC634747D230604Af8F5D2dac2b3Bdcf",
+          "runtimeKeccak256": "0xa8a45aff0f3db0cf9645001fa01847c9e552340e7a24fd5bec58957b6e2778af"
+        },
+        "library:src/PokerBabyJub.sol:PokerBabyJub": {
+          "address": "0x8D7D75e5Fdd58B4Fc16236F23b0977E84AaC7372",
+          "runtimeKeccak256": "0x960017c30c5bbb3ec09df58bd2fca2c10714807222ef47be97522692bd86c6ea"
+        },
+        "library:src/PokerHandRank.sol:PokerHandRank": {
+          "address": "0xd2932d4F7aEfb8Bf42015d91F5f7FEC9C71a9F54",
+          "runtimeKeccak256": "0x1b6c7da3968e52db0ea2ab63ee972a7f91ad0b820d815e1fa60b2b5b24b83ad1"
+        },
+        "library:src/PokerBetting.sol:PokerBetting": {
+          "address": "0x5C75b6Ea92FE4919E5323091be93481b1EF970ea",
+          "runtimeKeccak256": "0xe85a294f7d09f50d1575607c650328e6ec83fedc6e62f4dc0d8ecdd193c7a75b"
+        },
+        "library:src/PokerEscrow.sol:PokerEscrow": {
+          "address": "0x955cCB7cc38Ae6C28d1e99c96Bd47668502aa220",
+          "runtimeKeccak256": "0x87102455443bfcdef858e8a385ad17c1815a3d77817aa306facc344c8735c336"
+        },
+        "library:src/PokerShareRound.sol:PokerShareRound": {
+          "address": "0x5B9B1A57A8297B6e8BDB2A89CC961A77DCA1F322",
+          "runtimeKeccak256": "0xd1c06c958655a26150db2fd6cb81436d507fa62c2793a612b071e6bac9dfdca3"
+        },
+        "library:src/PokerShuffleChain.sol:PokerShuffleChain": {
+          "address": "0x1a2Fa527E7342bf75EcB1E5B1563d1f4e9567718",
+          "runtimeKeccak256": "0x5fa6a4fd3fb813806377dc66e0f273418b8e7c921b7313710d13a46db278718d"
+        }
+      },
+      "checkpointSigner": "0x10C0c3A90fE14445e982B4c1D17a4d5D70a16675",
+      "checkpointMode": "sepolia-managed-safe-v1"
+    }
+  }
+]

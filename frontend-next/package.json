@@ -1,0 +1,36 @@
+{
+  "name": "@mental-poker/frontend-next",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-artifacts.mjs",
+    "dev": "npm run sync && vite",
+    "build": "npm run sync && vite build && node scripts/check-dist.mjs",
+    "build:channel": "vite build --config vite.channel.config.ts",
+    "build:channel:sepolia": "vite build --config vite.channel.config.ts --mode sepolia",
+    "test": "npm run sync && node scripts/core-parity.mjs && tsc --noEmit -p tsconfig.json && vitest run && vite build && node scripts/check-dist.mjs",
+    "typecheck": "npm run sync && node scripts/core-parity.mjs && tsc --noEmit -p tsconfig.json",
+    "browsers:install": "node scripts/install-browsers.mjs",
+    "parity": "node scripts/core-parity.mjs",
+    "design": "vite --config vite.design.config.ts --host 127.0.0.1",
+    "design:shots": "node scripts/design-shots.mjs"
+  },
+  "dependencies": {
+    "circomlibjs": "0.1.7",
+    "snarkjs": "0.7.5",
+    "viem": "2.21.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.55.1",
+    "@types/node": "22.9.0",
+    "fake-indexeddb": "6.0.0",
+    "jsdom": "25.0.1",
+    "typescript": "5.6.3",
+    "vite": "5.4.21",
+    "vitest": "2.1.9"
+  }
+}

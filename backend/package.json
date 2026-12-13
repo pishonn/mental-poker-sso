@@ -1,0 +1,26 @@
+{
+  "name": "@mental-poker/admission",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "release:sepolia": "node scripts/sepolia-deployment.mjs",
+    "release:configure": "node scripts/configure-sepolia-release.mjs",
+    "release:frontend": "node scripts/build-sepolia-frontend.mjs",
+    "admission:initialize": "node src/server.mjs --initialize-admission-store",
+    "start": "node src/server.mjs",
+    "test:wallet-smoke": "node scripts/local-wallet-smoke.mjs",
+    "demo:local": "node scripts/local-player-demo.mjs",
+    "demo:recording": "node test/live-wallet-integration.mjs --recording --fast-deal",
+    "demo:funding-timing": "node scripts/sepolia-funding-timing.mjs",
+    "table:finalizer": "node scripts/table-finalizer.mjs",
+    "release:preflight": "node scripts/release-preflight.mjs",
+    "release:rpc-check": "node scripts/check-managed-sepolia-rpc.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "node test/live-integration.mjs",
+    "test:e2e:wallet": "node test/live-wallet-integration.mjs",
+    "test:integration:local": "npm run test:e2e"
+  },
+  "dependencies": { "ethers": "5.8.0" }
+}

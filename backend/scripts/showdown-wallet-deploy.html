@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="deployment-plan-sha256" content="__PLAN_SHA256__">
+  <title>3인 PokerTable · 쇼다운 공동 서명 배포</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.6 system-ui, sans-serif; background: #111715; color: #eef4f0; }
+    main { max-width: 720px; margin: 4rem auto; padding: 0 1.25rem; }
+    h1 { margin: 0; line-height: 1.2; }
+    p { margin: .75rem 0; }
+    section { background: #1b2420; border: 1px solid #34423a; border-radius: .75rem; padding: 1.2rem; margin: 1.5rem 0; }
+    .actions { display: flex; gap: .65rem; flex-wrap: wrap; }
+    button { font: inherit; font-weight: 650; padding: .55rem .85rem; border: 0; border-radius: .45rem; cursor: pointer; }
+    button:disabled { cursor: default; opacity: .45; }
+    #approve { background: #8ee0b5; color: #102818; }
+    #stage, #wallet, li { overflow-wrap: anywhere; }
+    ol { padding-left: 1.5rem; }
+    a { color: #8ee0b5; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>3인 PokerTable · 쇼다운 공동 서명 배포</h1>
+  <p id="wallet">Arbitrum Sepolia · 배포 지갑 확인 중</p>
+  <section>
+    <p>__PLAN_DESCRIPTION__</p>
+    <p id="status" role="status">배포 계획 확인 중…</p>
+    <p id="server-help" hidden><a href="http://127.0.0.1:8798/">Chrome에서 로컬 배포 화면 열기</a></p>
+    <p id="stage"></p>
+    <div id="actions" class="actions">
+      <button id="connect" disabled>MetaMask 연결·권한 갱신</button>
+      <button id="network" disabled>Arbitrum Sepolia 추가·전환</button>
+      <button id="refresh" disabled>거래 상태 확인</button>
+      <button id="approve" disabled>배포 거래를 MetaMask에서 검토</button>
+      <button id="download" disabled>배포 거래 해시 저장</button>
+    </div>
+  </section>
+  <ol id="receipts" aria-label="확인된 배포 거래"></ol>
+</main>
+<script id="deployment-plan" type="application/octet-stream">__PLAN_BASE64__</script>
+<script>
+  const status = document.getElementById('status');
+  const serverHelp = document.getElementById('server-help');
+  if (location.protocol === 'file:') {
+    status.textContent = '파일로 열었습니다. 아래 주소에서 배포 화면을 열어 주세요.';
+    serverHelp.hidden = false;
+    document.getElementById('actions').remove();
+  } else {
+    const deploy = document.createElement('script');
+    deploy.type = 'module';
+    deploy.src = 'deploy.js?v=__SCRIPT_VERSION__';
+    deploy.addEventListener('error', () => {
+      status.textContent = '배포 화면을 불러오지 못했습니다. 로컬 주소에서 다시 열어 주세요.';
+      serverHelp.hidden = false;
+    });
+    document.head.append(deploy);
+  }
+</script>
+</body>
+</html>
