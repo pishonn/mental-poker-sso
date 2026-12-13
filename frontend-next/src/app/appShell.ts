@@ -42,6 +42,7 @@ export interface AppOptions {
   services?: AppServices;
   client: ShellClient;
   configError?: boolean;
+  proofLobby?: string;
   win?: Pick<Window, "addEventListener" | "removeEventListener"> & Partial<Pick<Window, "scrollY" | "scrollTo">> &
     { location: { hash: string } };
 }
@@ -74,7 +75,7 @@ export function mountApp(app: HTMLElement, options: AppOptions): void {
   const masthead = h(
     "header",
     { class: "masthead" },
-    h("a", { class: "brand", href: "#/" }, h("span", { class: "brand-mark", "aria-hidden": "true" }, "♠"), "Mental Poker"),
+    h("a", { class: "brand", href: options.proofLobby ?? "#/", title: "게임 로비로 이동" }, h("span", { class: "brand-mark", "aria-hidden": "true" }, "♠"), "Mental Poker"),
     headerRight,
     toggle
   );
@@ -333,6 +334,11 @@ export function mountApp(app: HTMLElement, options: AppOptions): void {
       return;
     }
     const shared = services.isolation !== undefined && !services.isolation.isolated;
+    // Old links to /proof/#/ should leave the verifier, never mount a lobby here.
+    if (options.proofLobby && route.kind === "home") {
+      window.location.replace(options.proofLobby);
+      return;
+    }
     if (shared && route.kind !== "verify") {
       fill(view, h("section", { class: "empty-state", id: "shared-origin", role: "alert" }, h("p", null, services.isolation?.reason === "framed" ? FRAMED_TEXT : SHARED_ORIGIN_TEXT)));
       stopCurrent = () => {};

@@ -43,5 +43,13 @@ if (startupCallback(location, history, browserChannel, isolation) === "relayed")
       })
     : undefined;
 
-  mountApp(app, { client, ...(services ? { services } : {}), configError });
+  // Service B serves the same bundle under /proof/, with read-only access.
+  const proofLobby = import.meta.env.VITE_LOCAL_POKER === "1" &&
+    location.origin === "http://localhost:9192" && location.pathname === "/proof/" &&
+    !isFramed(window) && __MP_MATCH_ORIGIN__ ? new URL("/", __MP_MATCH_ORIGIN__).href : undefined;
+  if (proofLobby) {
+    document.documentElement.classList.add("proof-service");
+    document.title = "공개 검증 · 경기 검증 센터";
+  }
+  mountApp(app, { client, ...(services ? { services } : {}), configError, proofLobby });
 }

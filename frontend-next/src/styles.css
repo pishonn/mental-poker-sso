@@ -758,3 +758,32 @@ select{max-width:100%;border:1px solid var(--line);border-radius:6px;background:
   .proof-example .proof-values { grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr); }
   .proof-value dt { font-size: .78rem; }
 }
+
+/* Verification center only. Keep the playing cards on their original ivory stock. */
+:root.proof-service {
+  color-scheme: dark;
+  --bg: #202124;
+  --surface: #2b2d31;
+  --ink: #f4f5f7;
+  --secondary: #c0c4cd;
+  --line: #474a51;
+  --accent: #a9cffa;
+  --accent-dark: #c4defc;
+  --primary: #dae6f5;
+  --primary-hover: #f1f6ff;
+  --selection-soft: #373b42;
+  --selection-line: #beaa8c;
+  --ok: #90dfb4;
+  --warn: #f2cc8d;
+  --error: #ffaaa4;
+}
+.proof-service .masthead { background: #1b1c1f; }
+.proof-service .verdict.v-ok { background: #233731; border-color: #3f6255; }
+.proof-service .audit-tag { background: #3b3e44; }
+.proof-service .audit-step:is([data-state=proof],[data-state=matched]) .audit-tag,
+.proof-service .log tr.phase td { background: #2b463d; }
+.proof-service .audit-step[data-state=mismatch] .audit-tag,
+.proof-service .msg[data-tone=error], .proof-service .app-banner { background: #492d30; }
+.proof-service :is(.msg,.msg-block)[data-tone=warn] { background: #433624; }
+.proof-service .dev-box { background: var(--bg); border-color: var(--line); }
+.proof-service .btn:not(.btn-primary):hover:not(:disabled) { background: var(--selection-soft); }

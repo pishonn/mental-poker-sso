@@ -167,6 +167,13 @@ try {
     );
     await shot(publicPage, "06-settlement");
     record("B에서 Groth16 증명 및 지급액 재검증");
+    if (process.env.COURSE_DOCKER) {
+      await expect(publicPage.locator("html")).toHaveClass(/proof-service/);
+      await publicPage.locator("a.brand").click();
+      await expect(publicPage).toHaveURL("http://localhost:5173/");
+      await expect(publicPage.locator("#lobby-history, #dev-account").first()).toBeVisible();
+      await expect(publicPage.locator("html")).not.toHaveClass(/proof-service/);
+    }
     const spectator = await browser.newContext(options);
     const free = await spectator.newPage();
     await free.goto(
