@@ -57,11 +57,34 @@ const escape = (value) =>
         c
       ],
   );
+// Service B uses the same charcoal palette as its public proof viewer.
+const centerTheme = `
+:root { color-scheme: dark }
+body { background: #202124; color: #f4f5f7 }
+header { background: #1b1c1f; border-color: #474a51 }
+header a { color: inherit }
+article { background: #2b2d31; border-color: #474a51 }
+small, main > p { color: #c0c4cd }
+a { color: #a9cffa; text-underline-offset: .2em }
+a:hover { color: #c4defc }
+button { background: #373b42; color: #f4f5f7; box-shadow: inset 0 0 0 1px #676d77 }
+button:hover { background: #474a51 }
+:focus-visible { outline: 2px solid #a9cffa; outline-offset: 4px }
+@media (max-width: 560px) {
+  header { padding: 16px 20px; font-size: 15px }
+  main { margin: 36px auto; padding: 0 20px }
+  h1 { font-size: 32px }
+  article { padding: 18px }
+  article strong { word-break: keep-all }
+}
+`;
 const page = (
   heading,
   body,
 ) => `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${heading}</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#233146;font:17px/1.65 system-ui,sans-serif}header{padding:19px 8vw;border-bottom:1px solid #ccd1d6;font-weight:700}main{max-width:800px;margin:70px auto;padding:0 24px}h1{font-size:42px;letter-spacing:-.06em}article{background:white;border:1px solid #d1d6dc;border-radius:12px;padding:22px;margin:16px 0}a{color:#234966}button,.link{display:inline-block;border:0;border-radius:7px;padding:12px 18px;background:#233146;color:white;text-decoration:none;font:inherit;cursor:pointer}small{color:#536478}code{overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}form{margin:12px 0}</style><header><a href="http://localhost:5173/" style="text-decoration:none">♠ Mental Poker</a> · ${isA ? "플레이어 보관함" : "경기 검증 센터"}</header><main><h1>${heading}</h1>${body}</main></html>`;
+*{box-sizing:border-box}body{margin:0;background:#f8f7f2;color:#233146;font:17px/1.65 system-ui,sans-serif}header{padding:19px 8vw;border-bottom:1px solid #ccd1d6;font-weight:700}main{max-width:800px;margin:70px auto;padding:0 24px}h1{font-size:42px;letter-spacing:-.06em}article{background:white;border:1px solid #d1d6dc;border-radius:12px;padding:22px;margin:16px 0}a{color:#234966}button,.link{display:inline-block;border:0;border-radius:7px;padding:12px 18px;background:#233146;color:white;text-decoration:none;font:inherit;cursor:pointer}small{color:#536478}code{overflow-wrap:anywhere}nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}form{margin:12px 0}
+${isA ? "" : centerTheme}
+</style><header><a href="http://localhost:5173/" style="text-decoration:none">♠ Mental Poker</a> · ${isA ? "플레이어 보관함" : "경기 검증 센터"}</header><main><h1>${heading}</h1>${body}</main></html>`;
 const owner = (sub) => JSON.stringify([issuer, sub]);
 const list = (sub) =>
   db

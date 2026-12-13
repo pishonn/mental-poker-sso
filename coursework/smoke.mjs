@@ -104,6 +104,7 @@ try {
   await expect(
     a.getByRole("heading", { name: "내 경기 보관함" }),
   ).toBeVisible();
+  await expect(a.locator("body")).toHaveCSS("background-color", "rgb(248, 247, 242)");
   await shot(a, "03-a");
   record("A 로그인 및 개인 보관함" + (complete ? " 경기 저장" : ""));
   const hops = [];
@@ -142,6 +143,7 @@ try {
       2,
     ),
   );
+  await expect(b.locator("body")).toHaveCSS("background-color", "rgb(32, 33, 36)");
   await shot(b, "04-b");
   record("B 첫 방문에서 입력 없이 Keycloak 왕복 및 B 세션 발급");
   if (game) {
@@ -202,6 +204,7 @@ try {
   record("새 브라우저 세션에서 인증 요구");
   await login(other, "observer");
   await expect(other.getByText("observer · 저장한 경기 0건")).toBeVisible();
+  await expect(other.locator("body")).toHaveCSS("background-color", "rgb(32, 33, 36)");
   await shot(other, "10-observer");
   record("두 번째 사용자 보관함 0건");
   assert.equal((await fetch(A + "/api/records")).status, 401);
